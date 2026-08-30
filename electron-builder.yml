@@ -1,0 +1,43 @@
+# Конфигурация упаковки SERPENTINE в Windows .exe
+# Документация: https://www.electron.build/configuration/configuration
+
+appId: com.serpentine.arcade
+productName: SERPENTINE
+copyright: Copyright © 2026 Serpentine Arcade
+
+asar: true
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - "electron/**"
+  - "dist/**"
+  - "package.json"
+
+# package.json править не нужно: точку входа и версию
+# electron-builder подставит сам при упаковке.
+extraMetadata:
+  main: electron/main.cjs
+  version: 1.0.0
+
+win:
+  icon: build/icon.png
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  shortcutName: SERPENTINE
+  artifactName: ${productName}-Setup-${version}.${ext}
+
+portable:
+  artifactName: ${productName}-${version}-Portable.exe

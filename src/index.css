@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Press Start 2P", monospace;
+  --font-body: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  --color-pit-950: #060f0b;
+  --color-pit-900: #0a1a13;
+  --color-pit-800: #0f261c;
+  --color-pit-700: #173828;
+  --color-mint-200: #aef7cd;
+  --color-mint-300: #7ef0b2;
+  --color-mint-400: #4fd98f;
+  --color-lime-300: #d8f66b;
+  --color-gold-300: #ffd23f;
+  --color-gold-400: #ffc24b;
+  --color-coral-300: #ff8a70;
+  --color-coral-400: #ff6b5e;
+  --color-coral-500: #e5453a;
+  --color-fog-100: #eaf7ee;
+  --color-fog-300: #b9d6c4;
+  --color-fog-400: #8fb8a4;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--color-pit-950);
+  color: var(--color-fog-100);
+  font-family: var(--font-body);
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- shapes ---------- */
+.bevel {
+  clip-path: polygon(
+    14px 0, 100% 0, 100% calc(100% - 14px),
+    calc(100% - 14px) 100%, 0 100%, 0 14px
+  );
+}
+.bevel-sm {
+  clip-path: polygon(
+    8px 0, 100% 0, 100% calc(100% - 8px),
+    calc(100% - 8px) 100%, 0 100%, 0 8px
+  );
+}
+
+/* ---------- arcade buttons ---------- */
+.btn-arcade {
+  font-family: var(--font-display);
+  font-size: 10px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 16px 12px;
+  cursor: pointer;
+  user-select: none;
+  border: 1px solid transparent;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.btn-arcade:active { transform: translateY(3px); }
+
+.btn-amber {
+  background: var(--color-gold-400);
+  color: #33200a;
+  border-color: #ffe1a3;
+  box-shadow: 0 4px 0 #7a4d05;
+}
+.btn-amber:hover { background: #ffd070; }
+.btn-amber:active { box-shadow: 0 1px 0 #7a4d05; }
+
+.btn-mint {
+  background: var(--color-mint-300);
+  color: #06301c;
+  border-color: #c9fbe2;
+  box-shadow: 0 4px 0 #14603c;
+}
+.btn-mint:hover { background: #98f4c3; }
+.btn-mint:active { box-shadow: 0 1px 0 #14603c; }
+
+.btn-ghost {
+  background: rgba(15, 38, 28, 0.85);
+  color: var(--color-mint-200);
+  border-color: rgba(126, 240, 178, 0.3);
+  box-shadow: 0 4px 0 rgba(6, 24, 16, 0.9);
+}
+.btn-ghost:hover { border-color: rgba(126, 240, 178, 0.65); background: rgba(23, 56, 40, 0.9); }
+.btn-ghost:active { box-shadow: 0 1px 0 rgba(6, 24, 16, 0.9); }
+
+/* ---------- key caps ---------- */
+.keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  padding: 3px 6px 4px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--color-mint-200);
+  background: var(--color-pit-800);
+  border: 1px solid rgba(126, 240, 178, 0.28);
+  border-bottom-width: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- effects ---------- */
+.scanlines::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(3, 9, 7, 0.28) 0px,
+    rgba(3, 9, 7, 0.28) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.4;
+}
+
+.blink { animation: hardBlink 1.15s steps(1) infinite; }
+@keyframes hardBlink {
+  0%, 54% { opacity: 1; }
+  55%, 100% { opacity: 0; }
+}
+
+.score-pop { display: inline-block; animation: scorePop 0.28s cubic-bezier(0.2, 1.6, 0.4, 1); }
+@keyframes scorePop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+.rise-in { animation: riseIn 0.3s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.firefly {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  filter: blur(1px);
+  opacity: 0;
+  animation: fly var(--dur, 10s) ease-in-out var(--delay, 0s) infinite;
+}
+@keyframes fly {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  18% { opacity: 0.75; }
+  50% { transform: translate(22px, -34px); opacity: 0.35; }
+  78% { opacity: 0.65; }
+}
+
+.ambient-pulse { animation: ambientPulse 7s ease-in-out infinite; }
+@keyframes ambientPulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.95; transform: scale(1.07); }
+}
+
+.title-glow {
+  text-shadow:
+    3px 3px 0 rgba(229, 69, 58, 0.8),
+    0 0 26px rgba(126, 240, 178, 0.45);
+}
